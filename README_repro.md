@@ -14,10 +14,16 @@ docker build -t coin-repro:torch1.7.1-cu110 .
 Choose an idle GPU on the host, then pass its device index to Docker.
 
 ```sh
-docker run --gpus '"device=0"' -it --rm \
-  -v "$PWD/logs:/workspace/coin/logs" \
+docker run --gpus all -it \
+  --name uchishiba-coin-repro \
+  --shm-size=16g \
+  -v "$PWD:/workspace" \
+  -w /workspace \
   coin-repro:torch1.7.1-cu110
 ```
+
+This mounts the repository itself as `/workspace`, so outputs such as `logs/`
+remain on the host.
 
 Inside the container, first run a short smoke test:
 

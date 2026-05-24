@@ -1,14 +1,22 @@
-FROM pytorch/pytorch:1.7.1-cuda11.0-cudnn8-runtime
+FROM nvidia/cuda:11.0.3-cudnn8-runtime-ubuntu20.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-pip \
+    python3-setuptools \
+    python3-wheel \
     git \
     ca-certificates \
+    wget \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /workspace/coin
+RUN ln -sf /usr/bin/python3 /usr/local/bin/python && \
+    ln -sf /usr/bin/pip3 /usr/local/bin/pip
+
+WORKDIR /workspace
 
 COPY requirements-docker.txt .
 RUN python -m pip install --no-cache-dir "pip<25" setuptools wheel && \
